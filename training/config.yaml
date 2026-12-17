@@ -1,0 +1,31 @@
+model_id: "Qwen/Qwen2.5-1.5B-Instruct"
+data:
+  train_path: "data/processed/train.jsonl"
+  val_path: "data/processed/val.jsonl"
+  max_length: 1024
+
+output:
+  checkpoint_dir: "results/qwen-1.5b-japanese-parser-v1"
+  adapter_dir: "models/qwen-1.5b-japanese-parser-v1"
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: "none"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+trainer:
+  num_train_epochs: 3
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 4
+  learning_rate: 0.00005
+  logging_steps: 5
+  save_strategy: "epoch"

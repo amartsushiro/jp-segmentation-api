@@ -1,0 +1,39 @@
+{
+  "version": "v9",
+  "date": "2026-12-15T23:13:52.567595+00:00",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dataset": {
+    "train_path": "data/processed/train.jsonl",
+    "hash_sha256": "ca05b059cc8a64637f76558f5e35aa46860ab1c2ef56eef94c39545d585086b8"
+  },
+  "hyperparameters": {
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "bias": "none",
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "trainer": {
+      "num_train_epochs": 3,
+      "per_device_train_batch_size": 2,
+      "gradient_accumulation_steps": 4,
+      "learning_rate": 5e-05,
+      "logging_steps": 5,
+      "save_strategy": "epoch"
+    },
+    "data": {
+      "train_path": "data/processed/train.jsonl",
+      "val_path": "data/processed/val.jsonl",
+      "max_length": 1024
+    }
+  }
+}

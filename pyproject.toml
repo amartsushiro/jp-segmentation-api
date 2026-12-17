@@ -1,0 +1,123 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Structured decoding with LLM"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=1.16.0",
+    "asyncpg>=0.30.0",
+    "fastapi[standard]>=0.163.1",
+    "google>=3.0.0",
+    "ipykernel>=7.4.0",
+    "langchain>=1.5.0",
+    "langchain-google-genai>=4.5.0",
+    "llama-cpp-python>=0.3.0",
+    "loguru>=0.8.0",
+    "matplotlib>=3.11.2",
+    "mlflow>=3.18.0",
+    "mlx-lm>=0.32.2",
+    "psutil>=7.2.2",
+    "pydantic>=2.14.3",
+    "pydantic-settings>=2.16.3",
+    "pytest-cov>=7.1.0",
+    "sentry-sdk[fastapi]>=2.75.0",
+    "torch>=2.5.0",
+    "torchao<=0.7.0",
+    "uvicorn>=0.54.0",
+    "sqlalchemy>=2.1.9",
+    "types-pyyaml>=6.0.12.20261206",
+    "types-psutil>=7.2.2.20261206",
+    "seaborn>=0.13.2",
+    "types-seaborn>=0.13.2.20261204",
+    "pandas-stubs>=3.1.2.261202",
+    "pyyaml>=6.0.4",
+    "httpx>=0.28.1",
+    "langchain-core>=1.8.4",
+    "rich>=15.0.0",
+    "cachetools>=7.3.6",
+    "sudachipy>=0.7.0",
+    "sudachidict-core>=20261015",
+    "greenlet>=3.5.6",
+    "aiosqlite>=0.22.1",
+]
+
+[tool.deptry.package_module_name_map]
+pyyaml = ["yaml"]
+types-pyyaml = ["yaml"]
+pandas-stubs = ["pandas"]
+types-seaborn = ["seaborn"]
+types-psutil = ["psutil"]
+llama-cpp-python = ["llama_cpp"]
+
+[tool.deptry.per_rule_ignores]
+DEP001 = [
+    "IPython",
+    "notebooks_utils",
+]
+DEP002 = [
+    "mlx-lm",
+    "torchao",
+    "accelerate",
+    "asyncpg",
+    "pytest-cov",
+    "sentry-sdk",
+    "pandas-stubs",
+    "types-seaborn",
+    "types-psutil",
+    "types-pyyaml",
+    "uvicorn",
+    "ipykernel",
+    "langchain",
+    "greenlet",
+    "aiosqlite",
+    "sudachidict-core",
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+exclude = [
+    "notebooks/"
+]
+
+[[tool.mypy.overrides]]
+module = [
+    "torchao",
+    "torchao.*",
+    "sudachipy",
+    "sudachipy.*"
+]
+ignore_missing_imports = true
+
+[dependency-groups]
+dev = [
+    "ipython>=9.19.1",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = ["E", "F", "D"]
+ignore = ["D104", "D107"]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*.py" = ["D100"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 72
